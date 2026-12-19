@@ -1,6 +1,6 @@
 # oyer-vinter
 
-Kjørespill i nettleseren: rundt i Øyer om vinteren, fra Sørbygdsvegen til kirken, gjennom sentrum og langs Kongsvegen. Laget med Blender og Unity.
+Kjørespill i nettleseren: vinterkjøring i Øyer, fra Hafjell alpinanlegg i sør, gjennom Øyer sentrum, til Tingberg og kirken i nord. Laget med Blender og Unity.
 
 ## Prøv det lokalt
 
@@ -18,7 +18,7 @@ python3 -m http.server 8000
 ## Filer
 
 - `index.html`: siden rundt spillet
-- `game/`: spillet, bygget fra Unity-prosjektet (rediger det der, ikke her)
+- `game/`: spillet, bygget fra Unity-prosjektet (rediger det der, ikke her). `.pak`-filene er gzip-komprimerte og pakkes ut i nettleseren.
 
 ## Kilder
 
