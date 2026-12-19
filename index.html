@@ -27,7 +27,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <canvas id="c" tabindex="-1"></canvas>
 <div id="s"><div>
 <h1>Øyer i vinterdrakt</h1>
-<p>Kjør fra Sørbygdsvegen til Øyer kirke.</p>
+<p>Kjør fra Sørbygdsvegen til kirken, gjennom sentrum og langs Kongsvegen.</p>
 <div id="l" style="padding:0"><div id="b" style="padding:0"><i></i></div><span id="m" role="status">Henter spillet …</span></div>
 <button id="go" hidden>Start</button>
 </div></div>
@@ -42,10 +42,10 @@ const turn=()=>{$('t').hidden=!(phone&&$('s').classList.contains('off')&&innerHe
 addEventListener('resize',turn);
 for(const e of ['contextmenu','gesturestart','dblclick'])addEventListener(e,x=>x.preventDefault());
 document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
-const cfg={dataUrl:'game/data.bin',frameworkUrl:'game/framework.js',codeUrl:'game/code.wasm',companyName:'Oyer',productName:'Oyer',productVersion:'1',
-  matchWebGLToCanvasSize:true,devicePixelRatio:Math.min(devicePixelRatio||1,phone?1.5:1.5),
+const cfg={dataUrl:'game/data.bin?v=2',frameworkUrl:'game/framework.js?v=2',codeUrl:'game/code.wasm?v=2',companyName:'Oyer',productName:'Oyer',productVersion:'1',
+  matchWebGLToCanvasSize:true,devicePixelRatio:Math.min(devicePixelRatio||1,2),
   showBanner:(m,type)=>{console.log('UNITY '+type+' '+m);if(type==='error')fail('Spillet stoppet: '+m)}};
-const sc=document.createElement('script');sc.src='game/loader.js';
+const sc=document.createElement('script');sc.src='game/loader.js?v=2';
 sc.onerror=()=>fail('Fikk ikke hentet spillet. Last siden på nytt.');
 sc.onload=()=>createUnityInstance(canvas,cfg,p=>{$('b').firstElementChild.style.width=Math.round(p*100)+'%';$('m').textContent=p<.9?'Henter spillet … '+Math.round(p*100)+' %':'Gjør klart …'})
   .then(u=>{window.game=u;$('l').hidden=true;$('go').hidden=false;

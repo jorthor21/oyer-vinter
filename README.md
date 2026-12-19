@@ -1,6 +1,6 @@
 # oyer-vinter
 
-Kjørespill i nettleseren: fra Sørbygdsvegen til Øyer kirke om vinteren. Laget med Blender og Unity.
+Kjørespill i nettleseren: rundt i Øyer om vinteren, fra Sørbygdsvegen til kirken, gjennom sentrum og langs Kongsvegen. Laget med Blender og Unity.
 
 ## Prøv det lokalt
 
