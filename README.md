@@ -1,6 +1,6 @@
 # oyer-vinter
 
-Kjørespill i nettleseren: vinterkjøring i Øyer, fra Hafjell alpinanlegg i sør, gjennom Øyer sentrum, til Tingberg og kirken i nord. Laget med Blender og Unity.
+Kjørespill i nettleseren: fri vinterkjøring på alle veier i Øyer mellom Hafjell alpinanlegg i sør og Tingberg i nord. Laget med Blender og Unity.
 
 ## Prøv det lokalt
 
