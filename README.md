@@ -23,3 +23,5 @@ python3 -m http.server 8000
 ## Kilder
 
 Kart © OpenStreetMap-bidragsytere (ODbL). Høydedata © Kartverket. Teksturer fra Poly Haven (CC0).
+
+Husene langs veien mellom Sørbygdsvegen 665 og Øyer kirke er modellert etter bilder fra Vegbilder, Statens vegvesen (6. juli 2026), brukt under Norsk lisens for offentlige data (NLOD). Modellene er forenklet og satt i vinterdrakt. Bildene følger ikke med spillet.
