@@ -24,4 +24,4 @@ python3 -m http.server 8000
 
 Kart © OpenStreetMap-bidragsytere (ODbL). Høydedata © Kartverket. Teksturer fra Poly Haven (CC0).
 
-Husene langs veien mellom Sørbygdsvegen 665 og Øyer kirke, og byggene fra Hafjell alpinsenter gjennom Øyer sentrum til stasjonen ved E6, er modellert etter bilder fra Vegbilder, Statens vegvesen (30. juni og 6. juli 2026), brukt under Norsk lisens for offentlige data (NLOD). Modellene er forenklet, satt i vinterdrakt og uten skilt og logoer. Bildene følger ikke med spillet.
+Husene langs veien mellom Sørbygdsvegen 665 og Øyer kirke, byggene fra Hafjell alpinsenter gjennom Øyer sentrum til stasjonen ved E6, og husene langs Kongsvegen fra sentrum til Øyer samfunnshus, er modellert etter bilder fra Vegbilder, Statens vegvesen (30. juni og 6. juli 2026), brukt under Norsk lisens for offentlige data (NLOD). Modellene er forenklet, satt i vinterdrakt og uten skilt og logoer. Bildene følger ikke med spillet.
