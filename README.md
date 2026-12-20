@@ -18,6 +18,7 @@ python3 -m http.server 8000
 - **Folk:** noen går tur langs veiene, noen bruker spark, og andre venter på bussen. I Hafjell kjører skiløpere ned de ekte løypene og tar heisen opp igjen. Alle går unna for bilen din.
 - **Til fots:** trykk E (eller «Gå ut») for å gå ut av bilen og rundt i bygda, og E igjen ved bilen for å kjøre videre. R henter bilen til nærmeste vei.
 - **Ski og spark:** ta gondolen, stolheisen eller skitrekkene opp i Hafjell (E ved heisen) og stå på ski ned. K tar skiene av og på, B henter sparken.
+- **Pizzabud:** gå bort til den svarte bilen ved pizzarestauranten i Øyer sentrum og sett deg inn. Du får ordrer, minikart og veiviser til ekte adresser. Uoffisielt hobbyprosjekt, ikke laget av eller for restauranten.
 - **Telefon:** knappene på skjermen. Hold telefonen på siden.
 - **PC:** WASD eller piltaster, mellomrom for håndbrekk, R tilbake til veien, C kamera, N dag/kveld.
 
