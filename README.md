@@ -12,7 +12,7 @@ python3 -m http.server 8000
 
 ## Styring
 
-- **Kjøretøy:** velg rød bil, firehjulstrekker, traktor med plog eller gårdstraktor på startsiden. Bytt underveis med knappen «Bytt» eller V (eller tastene 1–4).
+- **Kjøretøy:** velg rød bil, firehjulstrekker eller gårdstraktor med snøfres på startsiden. Bytt underveis med knappen «Bytt» eller V (eller tastene 1–3). Snøfresen slås av og på med «Fres av / på» eller F.
 - **Telefon:** knappene på skjermen. Hold telefonen på siden.
 - **PC:** WASD eller piltaster, mellomrom for håndbrekk, R tilbake til veien, C kamera, N dag/kveld.
 
