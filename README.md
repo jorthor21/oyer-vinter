@@ -13,6 +13,7 @@ python3 -m http.server 8000
 ## Styring
 
 - **Kjøretøy:** velg rød bil, firehjulstrekker eller gårdstraktor med snøfres på startsiden. Bytt underveis med knappen «Bytt» eller V (eller tastene 1–3). Snøfresen slås av og på med «Fres av / på» eller F.
+- **Trafikk:** andre biler, busser og lastebiler kjører på veiene, og det står parkerte biler på parkeringsplassene fra kartet.
 - **Hafjell:** gondolen, stolheisen og to skitrekk går i de ekte traseene. Master og linjer er hentet fra OpenStreetMap.
 - **Telefon:** knappene på skjermen. Hold telefonen på siden.
 - **PC:** WASD eller piltaster, mellomrom for håndbrekk, R tilbake til veien, C kamera, N dag/kveld.
