@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Øyer vinterkjøring</title>
-<meta name="claude:search" content="A small winter driving game that runs in the browser, on a phone or a computer. You drive a red car on snowy roads from a white house to a village church, with on-screen buttons for gas, brake and steering, and a switch between day and evening.">
+<meta name="claude:search" content="A small winter driving game that runs in the browser, on a phone or a computer. You drive a car, an off-roader or one of two tractors on snowy roads from a white house to a village church, with on-screen buttons for gas, brake and steering, and a switch between day and evening.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <style>
 *{box-sizing:border-box;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -11,11 +11,21 @@ html,body{margin:0;height:100%;overflow:hidden;background:#16284a;color:#fff;fon
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 #s{position:fixed;inset:0;display:grid;place-items:center;text-align:center;background:linear-gradient(#16284a 0,#35578c 45%,#f0b98a 72%,#f7dcc2 73%,#e9eef6 73.2%,#c9d6ea 100%);transition:opacity .6s}
 #s.off{opacity:0;pointer-events:none}
-#s div{padding:20px;max-width:30rem}
+#s div{padding:20px;max-width:40rem}
 h1{font-size:clamp(34px,8vw,52px);line-height:1.05;margin:0 0 .3em}
 p{margin:0 0 1.2em}
 #b{height:10px;border-radius:5px;background:#0c1a3366;overflow:hidden;margin:0 auto 10px;width:min(320px,74vw)}
 #b i{display:block;height:100%;width:0;background:#fff}
+#s #k{border:0;margin:0 auto 16px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(620px,94vw)}
+legend{padding:0;margin:0 auto 8px;font-weight:600}
+label{position:relative;display:block;border-radius:12px;overflow:hidden;background:#0c1a33;border:3px solid #ffffff40;cursor:pointer;font-size:14px;line-height:1.2}
+label img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover}
+label span{display:block;padding:6px 4px 7px}
+label input{position:absolute;opacity:0;inset:0}
+label:has(:checked){border-color:#fff;background:#c8201e;font-weight:700}
+label:has(:focus-visible){outline:3px solid #fff;outline-offset:3px}
+@media(max-width:560px){#s #k{grid-template-columns:repeat(2,1fr);width:min(340px,88vw)}}
+@media(max-height:430px){h1{font-size:28px;margin:0}p{margin:0 0 6px;font-size:14px}#s div{padding:4px}#s #k{margin-bottom:8px;width:min(500px,80vw)}legend{margin-bottom:4px}label{font-size:12px}label span{padding:3px}button{min-height:44px}#s{align-items:start;padding-top:6px}}
 button{font:inherit;font-weight:700;font-size:20px;min-height:56px;padding:0 38px;border:0;border-radius:28px;background:#c8201e;color:#fff;cursor:pointer}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 [hidden]{display:none!important}
@@ -29,6 +39,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <h1>Øyer i vinterdrakt</h1>
 <p>Kjør fritt på alle veier mellom Hafjell og Tingberg.</p>
 <div id="l" style="padding:0"><div id="b" style="padding:0"><i></i></div><span id="m" role="status">Henter spillet …</span></div>
+<fieldset id="k" hidden><legend>Velg kjøretøy</legend>
+<label><input type="radio" name="k" value="0" checked><img src="game/k0.jpg" alt=""><span>Rød bil</span></label>
+<label><input type="radio" name="k" value="1"><img src="game/k1.jpg" alt=""><span>Firehjulstrekker</span></label>
+<label><input type="radio" name="k" value="2"><img src="game/k2.jpg" alt=""><span>Traktor med plog</span></label>
+<label><input type="radio" name="k" value="3"><img src="game/k3.jpg" alt=""><span>Gårdstraktor</span></label></fieldset>
 <button id="go" hidden>Start</button>
 <p style="position:absolute;left:0;right:0;bottom:10px;margin:0;padding:0 16px;font-size:12px;line-height:1.35;color:#24344f;text-shadow:none;opacity:1">Kart: © OpenStreetMap-bidragsytere, © Kartverket. Hus langs veien modellert etter Vegbilder fra Statens vegvesen (NLOD).</p>
 </div></div>
@@ -38,17 +53,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 // Chrome's new stack switching makes Unity 6.7 throw inside touch handlers; without it Unity uses the same path as Safari
 try{delete WebAssembly.promising;delete WebAssembly.Suspending}catch(e){}
 const $=i=>document.getElementById(i), canvas=$('c'), phone=matchMedia('(pointer:coarse)').matches;
-const fail=t=>{$('s').classList.remove('off');$('l').hidden=false;$('go').hidden=true;$('b').hidden=true;$('m').textContent=t};
+const fail=t=>{$('s').classList.remove('off');$('l').hidden=false;$('go').hidden=$('k').hidden=true;$('b').hidden=true;$('m').textContent=t};
 const turn=()=>{$('t').hidden=!(phone&&$('s').classList.contains('off')&&innerHeight>innerWidth)};
 addEventListener('resize',turn);
 for(const e of ['contextmenu','gesturestart','dblclick'])addEventListener(e,x=>x.preventDefault());
 document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
-const cfg={frameworkUrl:'game/framework.js?v=7',companyName:'Oyer',productName:'Oyer',productVersion:'1',
+const cfg={frameworkUrl:'game/framework.js?v=8',companyName:'Oyer',productName:'Oyer',productVersion:'1',
   matchWebGLToCanvasSize:true,devicePixelRatio:Math.min(devicePixelRatio||1,2),
   showBanner:(m,type)=>{console.log('UNITY '+type+' '+m);if(type==='error')fail('Spillet stoppet: '+m)}};
-const V='?v=7', bar=p=>{$('b').firstElementChild.style.width=Math.round(p*100)+'%';$('m').textContent=p<.97?'Henter spillet … '+Math.round(p*100)+' %':'Gjør klart …'};
+const V='?v=8', bar=p=>{$('b').firstElementChild.style.width=Math.round(p*100)+'%';$('m').textContent=p<.97?'Henter spillet … '+Math.round(p*100)+' %':'Gjør klart …'};
 // the two large files are stored compressed and unpacked here, which halves the download
-const got=[0,0], size=[27714484,6442718];
+const got=[0,0], size=[28363097,6759383];
 const get=async(url,k,type)=>{
   const r=await fetch(url+V);if(!r.ok)throw new Error('Fikk ikke hentet '+url);
   const count=new TransformStream({transform(c,o){got[k]+=c.length;bar(.95*Math.min(1,(got[0]+got[1])/(size[0]+size[1])));o.enqueue(c)}});
@@ -61,8 +76,8 @@ const script=src=>new Promise((y,n)=>{const s=document.createElement('script');s
   const [d,c]=await Promise.all([get('game/data.pak',0,'application/octet-stream'),get('game/code.pak',1,'application/wasm'),script('game/loader.js'+V)]);
   cfg.dataUrl=d;cfg.codeUrl=c;bar(1);
   const u=await createUnityInstance(canvas,cfg,()=>{});
-  URL.revokeObjectURL(d);URL.revokeObjectURL(c);window.game=u;$('l').hidden=true;$('go').hidden=false;
-  $('go').onclick=async()=>{$('s').classList.add('off');canvas.focus();turn();setTimeout(()=>{$('t').hidden=true},6000);
+  URL.revokeObjectURL(d);URL.revokeObjectURL(c);window.game=u;$('l').hidden=true;$('go').hidden=$('k').hidden=false;try{const o=localStorage.getItem('kj');if(o)document.querySelector('[name=k][value="'+o+'"]').checked=true}catch(e){}
+  $('go').onclick=async()=>{const v=document.querySelector('[name=k]:checked').value;try{localStorage.setItem('kj',v)}catch(e){}u.SendMessage('WebGame','Vehicle',v);$('s').classList.add('off');canvas.focus();turn();setTimeout(()=>{$('t').hidden=true},6000);
     if(phone)try{await document.documentElement.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}catch(e){}};
 })().catch(e=>fail(String(e&&e.message||e)));
 }
