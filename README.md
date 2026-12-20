@@ -16,6 +16,7 @@ python3 -m http.server 8000
 - **Trafikk:** andre biler, busser og lastebiler kjører på veiene, og det står parkerte biler på parkeringsplassene fra kartet.
 - **Hafjell:** gondolen, stolheisen og to skitrekk går i de ekte traseene. Master og linjer er hentet fra OpenStreetMap.
 - **Folk:** noen går tur langs veiene, noen bruker spark, og andre venter på bussen. I Hafjell kjører skiløpere ned de ekte løypene og tar heisen opp igjen. Alle går unna for bilen din.
+- **Til fots:** trykk E (eller «Gå ut») for å gå ut av bilen og rundt i bygda, og E igjen ved bilen for å kjøre videre. R henter bilen til nærmeste vei.
 - **Telefon:** knappene på skjermen. Hold telefonen på siden.
 - **PC:** WASD eller piltaster, mellomrom for håndbrekk, R tilbake til veien, C kamera, N dag/kveld.
 
