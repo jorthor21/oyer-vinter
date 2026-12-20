@@ -40,9 +40,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <p>Kjør fritt på alle veier mellom Hafjell og Tingberg.</p>
 <div id="l" style="padding:0"><div id="b" style="padding:0"><i></i></div><span id="m" role="status">Henter spillet …</span></div>
 <fieldset id="k" hidden><legend>Velg kjøretøy</legend>
-<label><input type="radio" name="k" value="0" checked><img src="game/k0.jpg?v=15" alt=""><span>Rød bil</span></label>
-<label><input type="radio" name="k" value="1"><img src="game/k1.jpg?v=15" alt=""><span>Firehjulstrekker</span></label>
-<label><input type="radio" name="k" value="2"><img src="game/k2.jpg?v=15" alt=""><span>Gårdstraktor</span></label></fieldset>
+<label><input type="radio" name="k" value="0" checked><img src="game/k0.jpg?v=16" alt=""><span>Rød bil</span></label>
+<label><input type="radio" name="k" value="1"><img src="game/k1.jpg?v=16" alt=""><span>Firehjulstrekker</span></label>
+<label><input type="radio" name="k" value="2"><img src="game/k2.jpg?v=16" alt=""><span>Gårdstraktor</span></label></fieldset>
 <button id="go" hidden>Start</button>
 <p style="position:absolute;left:0;right:0;bottom:10px;margin:0;padding:0 16px;font-size:12px;line-height:1.35;color:#24344f;text-shadow:none;opacity:1">Kart: © OpenStreetMap-bidragsytere, © Kartverket. Hus langs veien modellert etter Vegbilder fra Statens vegvesen (NLOD).</p>
 </div></div>
@@ -57,12 +57,12 @@ const turn=()=>{$('t').hidden=!(phone&&$('s').classList.contains('off')&&innerHe
 addEventListener('resize',turn);
 for(const e of ['contextmenu','gesturestart','dblclick'])addEventListener(e,x=>x.preventDefault());
 document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
-const cfg={frameworkUrl:'game/framework.js?v=15',companyName:'Oyer',productName:'Oyer',productVersion:'1',
+const cfg={frameworkUrl:'game/framework.js?v=16',companyName:'Oyer',productName:'Oyer',productVersion:'1',
   matchWebGLToCanvasSize:true,devicePixelRatio:Math.min(devicePixelRatio||1,2),
   showBanner:(m,type)=>{console.log('UNITY '+type+' '+m);if(type==='error')fail('Spillet stoppet: '+m)}};
-const V='?v=15', bar=p=>{$('b').firstElementChild.style.width=Math.round(p*100)+'%';$('m').textContent=p<.97?'Henter spillet … '+Math.round(p*100)+' %':'Gjør klart …'};
+const V='?v=16', bar=p=>{$('b').firstElementChild.style.width=Math.round(p*100)+'%';$('m').textContent=p<.97?'Henter spillet … '+Math.round(p*100)+' %':'Gjør klart …'};
 // the two large files are stored compressed and unpacked here, which halves the download
-const got=[0,0], size=[30826843,6791942];
+const got=[0,0], size=[30807023,6794297];
 const get=async(url,k,type)=>{
   const r=await fetch(url+V);if(!r.ok)throw new Error('Fikk ikke hentet '+url);
   const count=new TransformStream({transform(c,o){got[k]+=c.length;bar(.95*Math.min(1,(got[0]+got[1])/(size[0]+size[1])));o.enqueue(c)}});
