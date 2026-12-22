@@ -38,3 +38,5 @@ Husene langs veien mellom Sørbygdsvegen 665 og Øyer kirke, byggene fra Hafjell
 Husene i Bakkevegen har form, takretning og høyde fra Kartverkets overflatemodell (© Kartverket). Farger og vinduer der er valgt fritt.
 
 **Brøyting:** Åpne telefonen (T eller «Telefon») og ta et brøyteoppdrag. Traktoren freser bort dyp snø fra innkjørsler, parkeringsplasser og veier. Der det ikke er brøytet, går trafikken sakte og biler setter seg fast.
+
+**Garasjen på 665:** Portene åpner seg når du kjører eller går mot dem. Det er plass til to kjøretøy, og du kan gå ut, se deg rundt og bytte til kjøretøyet som står der. Innsiden er funnet på.
