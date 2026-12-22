@@ -39,6 +39,6 @@ Husene i Bakkevegen har form, takretning og høyde fra Kartverkets overflatemode
 
 **Brøyting:** Åpne telefonen (T eller «Telefon») og ta et brøyteoppdrag. Traktoren freser bort dyp snø fra innkjørsler, parkeringsplasser og veier. Der det ikke er brøytet, går trafikken sakte og biler setter seg fast.
 
-**Garasjen på 665:** Portene åpner seg når du kjører eller går mot dem. Det er plass til to kjøretøy, og du kan gå ut, se deg rundt og bytte til kjøretøyet som står der. Innsiden er funnet på.
+**Hjemme på 665:** Du starter til fots. Bilene står i garasjen og traktoren i teltgarasjen lenger inne på tunet. Gå bort til et kjøretøy og trykk E eller den store knappen. Garasjen har én stor port og et verksted med egen dør. Utsiden er laget etter bilder, innsiden er funnet på.
 
 I traktoren ser du føreren i setet mens du kjører.
