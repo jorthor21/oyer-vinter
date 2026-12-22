@@ -36,3 +36,5 @@ Kart © OpenStreetMap-bidragsytere (ODbL). Høydedata © Kartverket. Teksturer f
 Husene langs veien mellom Sørbygdsvegen 665 og Øyer kirke, byggene fra Hafjell alpinsenter gjennom Øyer sentrum til stasjonen ved E6, husene langs Kongsvegen fra sentrum til Øyer samfunnshus, og husene langs Sørbygdsvegen med noen på Gamlevegen, er modellert etter bilder fra Vegbilder, Statens vegvesen (30. juni og 6. juli 2026), brukt under Norsk lisens for offentlige data (NLOD). Modellene er forenklet, satt i vinterdrakt og uten skilt og logoer. Bildene følger ikke med spillet.
 
 Husene i Bakkevegen har form, takretning og høyde fra Kartverkets overflatemodell (© Kartverket). Farger og vinduer der er valgt fritt.
+
+**Brøyting:** Åpne telefonen (T eller «Telefon») og ta et brøyteoppdrag. Traktoren freser bort dyp snø fra innkjørsler, parkeringsplasser og veier. Der det ikke er brøytet, går trafikken sakte og biler setter seg fast.
