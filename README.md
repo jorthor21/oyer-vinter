@@ -1,6 +1,6 @@
 # oyer-vinter
 
-Kjørespill i nettleseren: fri vinterkjøring på alle veier i Øyer mellom Hafjell alpinanlegg i sør og Tingberg i nord. Laget med Blender og Unity.
+Kjørespill i nettleseren: fri vinterkjøring på alle veier i Øyer fra Hunder i sør til Kongsvegen 419 i nord. Laget med Blender og Unity.
 
 ## Prøv det lokalt
 
