@@ -16,9 +16,10 @@ h1{font-size:clamp(34px,8vw,52px);line-height:1.05;margin:0 0 .3em}
 p{margin:0 0 1.2em}
 #b{height:10px;border-radius:5px;background:#0c1a3366;overflow:hidden;margin:0 auto 10px;width:min(320px,74vw)}
 #b i{display:block;height:100%;width:0;background:#fff}
-@media(max-height:430px){h1{font-size:28px;margin:0}p{margin:0 0 6px;font-size:14px}#s div{padding:4px}button{min-height:44px}}
+@media(max-height:430px){fieldset{margin-top:6px;font-size:14px}legend{display:inline;float:none;margin:0 0 3px}fieldset label{padding:8px 14px}h1{font-size:28px;margin:0}p{margin:0 0 6px;font-size:14px}#s div{padding:4px}button{min-height:44px}}
 button{font:inherit;font-weight:700;font-size:20px;min-height:56px;padding:0 38px;border:0;border-radius:28px;background:#c8201e;color:#fff;cursor:pointer}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+fieldset{border:0;margin:14px auto 0;padding:0;font-size:15px}legend{padding:0;margin:0 auto 6px}fieldset label{display:inline-block;margin:0 3px;padding:11px 16px;border-radius:22px;background:#0c1a3388;cursor:pointer}fieldset input{position:absolute;opacity:0;width:0;height:0}fieldset label:has(:checked){background:#fff;color:#16284a;font-weight:600}fieldset label:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
 [hidden]{display:none!important}
 #t{position:fixed;left:50%;top:30%;transform:translateX(-50%);background:#0c1a33d9;padding:12px 20px;border-radius:14px;pointer-events:none;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){#s{transition:none}}
@@ -31,6 +32,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <p>Du starter hjemme på 665. Gå til garasjen, tunet eller teltet og velg hva du vil kjøre. Dra på skjermen eller med musa for å se deg rundt. Telefonen (T på tastatur) har Øyer Taxi, buss og brøyteoppdrag.</p>
 <div id="l" style="padding:0"><div id="b" style="padding:0"><i></i></div><span id="m" role="status">Henter spillet …</span></div>
 <button id="go" hidden>Start</button>
+<fieldset id="r" hidden><legend>Bilder i sekundet</legend><label><input type="radio" name="r" value="30" checked>30 · kjøligst</label><label><input type="radio" name="r" value="60">60 · mykest</label></fieldset>
 <p style="position:absolute;left:0;right:0;bottom:10px;margin:0;padding:0 16px;font-size:12px;line-height:1.35;color:#24344f;text-shadow:none;opacity:1">Kart: © OpenStreetMap-bidragsytere, © Kartverket. Hus langs veien modellert etter Vegbilder fra Statens vegvesen (NLOD).</p>
 </div></div>
 <div id="t" hidden>Snu telefonen på siden for best kontroll</div>
@@ -39,17 +41,24 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 // Chrome's new stack switching makes Unity 6.7 throw inside touch handlers; without it Unity uses the same path as Safari
 try{delete WebAssembly.promising;delete WebAssembly.Suspending}catch(e){}
 const $=i=>document.getElementById(i), canvas=$('c'), phone=matchMedia('(pointer:coarse)').matches;
+// Phones draw 30 pictures a second unless the player picks 60. That halves the work, so the phone stays cooler and the battery lasts longer.
+let rate=phone?30:0;try{const s=+localStorage.getItem('oyerRate');if(phone&&(s===30||s===60))rate=s}catch(e){}
+const raf=requestAnimationFrame.bind(window);let last=0;
+let queue=[],asked=false;       // Unity asks from two places, so everything that waits runs on the same tick
+const tick=t=>{if(rate&&t-last<(rate===30?27:13))return raf(tick);last=t;asked=false;const run=queue;queue=[];for(const f of run)f(t)};
+window.requestAnimationFrame=cb=>{queue.push(cb);if(!asked){asked=true;raf(tick)}return queue.length};
+const tell=()=>{if(window.game)game.SendMessage('WebGame','Rate',rate===30?'30':'60')};
 const fail=t=>{$('s').classList.remove('off');$('l').hidden=false;$('go').hidden=true;$('b').hidden=true;$('m').textContent=t};
 const turn=()=>{$('t').hidden=!(phone&&$('s').classList.contains('off')&&innerHeight>innerWidth)};
 addEventListener('resize',turn);
 for(const e of ['contextmenu','gesturestart','dblclick'])addEventListener(e,x=>x.preventDefault());
 document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
-const cfg={frameworkUrl:'game/framework.js?v=32',companyName:'Oyer',productName:'Oyer',productVersion:'1',
+const cfg={frameworkUrl:'game/framework.js?v=33',companyName:'Oyer',productName:'Oyer',productVersion:'1',
   matchWebGLToCanvasSize:true,devicePixelRatio:Math.min(devicePixelRatio||1,2),
   showBanner:(m,type)=>{console.log('UNITY '+type+' '+m);if(type==='error')fail('Spillet stoppet: '+m)}};
-const V='?v=32', bar=p=>{$('b').firstElementChild.style.width=Math.round(p*100)+'%';$('m').textContent=p<.97?'Henter spillet … '+Math.round(p*100)+' %':'Gjør klart …'};
+const V='?v=33', bar=p=>{$('b').firstElementChild.style.width=Math.round(p*100)+'%';$('m').textContent=p<.97?'Henter spillet … '+Math.round(p*100)+' %':'Gjør klart …'};
 // the two large files are stored compressed and unpacked here, which halves the download
-const got=[0,0], size=[48204143,7040514];
+const got=[0,0], size=[51878590,7052113];
 const get=async(url,k,type)=>{
   const r=await fetch(url+V);if(!r.ok)throw new Error('Fikk ikke hentet '+url);
   const count=new TransformStream({transform(c,o){got[k]+=c.length;bar(.95*Math.min(1,(got[0]+got[1])/(size[0]+size[1])));o.enqueue(c)}});
@@ -62,7 +71,8 @@ const script=src=>new Promise((y,n)=>{const s=document.createElement('script');s
   const [d,c]=await Promise.all([get('game/data.pak',0,'application/octet-stream'),get('game/code.pak',1,'application/wasm'),script('game/loader.js'+V)]);
   cfg.dataUrl=d;cfg.codeUrl=c;bar(1);
   const u=await createUnityInstance(canvas,cfg,()=>{});
-  URL.revokeObjectURL(d);URL.revokeObjectURL(c);window.game=u;$('l').hidden=true;$('go').hidden=false;
+  URL.revokeObjectURL(d);URL.revokeObjectURL(c);window.game=u;$('l').hidden=true;$('go').hidden=false;tell();
+  if(phone){$('r').hidden=false;for(const i of document.getElementsByName('r')){i.checked=+i.value===rate;i.onchange=()=>{rate=+i.value;tell();try{localStorage.setItem('oyerRate',rate)}catch(e){}}}}
   $('go').onclick=async()=>{$('s').classList.add('off');canvas.focus();turn();setTimeout(()=>{$('t').hidden=true},6000);
     if(phone)try{await document.documentElement.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}catch(e){}};
 })().catch(e=>fail(String(e&&e.message||e)));

@@ -44,3 +44,5 @@ Husene i Bakkevegen, Bokfinkvegen, Lerkevegen, Sisikvegen, Prestgardshågån og 
 **Hjemme på 665:** Du starter til fots. Bilene står i garasjen og traktoren i teltgarasjen lenger inne på tunet. Gå bort til et kjøretøy og trykk E eller den store knappen. Garasjen har én stor port og et verksted med egen dør. Utsiden er laget etter bilder, innsiden er funnet på.
 
 I traktoren ser du føreren i setet mens du kjører.
+
+**På mobil:** Spillet tegner 30 bilder i sekundet, så telefonen holder seg kjøligere og batteriet varer lenger. Vil du ha mykere bevegelse, velg 60 på startsiden. Valget huskes.
