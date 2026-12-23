@@ -45,4 +45,6 @@ Husene i Bakkevegen, Bokfinkvegen, Lerkevegen, Sisikvegen, Prestgardshågån og 
 
 I traktoren ser du føreren i setet mens du kjører.
 
+**Fly og helikopter:** Helikopteret (H på kartet) står på en plattform ved 665, og skiflyet (F) ved Øyer flystripe på jordet like ved. Gå bort og trykk E eller «Gå inn». W/S er gass og mindre gass (fram og bak i helikopteret), A/D svinger, mellomrom går opp og Shift ned. Flyet trenger fart før det letter. Land før du går ut. Flystripa, plattformen, flyet og helikopteret er funnet på.
+
 **På mobil:** Spillet tegner 30 bilder i sekundet, så telefonen holder seg kjøligere og batteriet varer lenger. Vil du ha mykere bevegelse, velg 60 på startsiden. Valget huskes.
